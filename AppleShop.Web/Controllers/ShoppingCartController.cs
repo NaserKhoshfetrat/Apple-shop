@@ -107,7 +107,8 @@ namespace AppleShop.Web.Controllers
             }
 
             cartDto.Result.ShoppingCartHeader.OrderTotal = shoppingCartTotalPrice - cartDto.Result.ShoppingCartHeader.DiscountTotal;
-            if (cartDto.Result.ShoppingCartHeader.OrderTotal < 0) {
+            if (cartDto.Result.ShoppingCartHeader.OrderTotal < 0)
+            {
                 cartDto.Result.ShoppingCartHeader.OrderTotal = 0;
             }
             return cartDto?.Result;
@@ -125,9 +126,33 @@ namespace AppleShop.Web.Controllers
         [HttpPost]
         public async Task<IActionResult> Checkout(ShoppingCartDto cartDto)
         {
+            var accessToken = await HttpContext.GetTokenAsync("access_token");
+
+            if (!ModelState.IsValid)
+            {
+                // Re-hydrate detail so the view can render the summary again
+                var userId = User.Claims.First(u => u.Type == "sub")?.Value!;
+                var reloaded = await GetUserCartDto(accessToken!, userId);
+                if (reloaded != null)
+                {
+                    // keep the user's typed-in header values
+                    cartDto.ShoppingCartDetail = reloaded.ShoppingCartDetail;
+                    cartDto.ShoppingCartHeader.OrderTotal = reloaded.ShoppingCartHeader.OrderTotal;
+                    cartDto.ShoppingCartHeader.DiscountTotal = reloaded.ShoppingCartHeader.DiscountTotal;
+                }
+
+                // log the errors
+                IEnumerable<string?> errs = ModelState
+                    .Where(kv => kv.Value.Errors.Count > 0)
+                    .SelectMany(kv => kv.Value.Errors.Select(e =>
+                        string.IsNullOrEmpty(e.ErrorMessage) ? e.Exception?.Message : e.ErrorMessage));
+                logger.LogInformation(message: string.Join(Environment.NewLine, errs));
+
+                return View(cartDto); // keeps ModelState, shows validation errors
+            }
+
             try
             {
-                var accessToken = await HttpContext.GetTokenAsync("access_token");
                 var response = await _shoppingCartService.Checkout(cartDto.ShoppingCartHeader, accessToken);
                 if (!response.IsSuccessful)
                 {
@@ -140,6 +165,14 @@ namespace AppleShop.Web.Controllers
             }
             catch (Exception e)
             {
+                // re-hydrate details before returning the view
+                var userId = User.Claims.First(u => u.Type == "sub")?.Value!;
+                var reloaded = await GetUserCartDto(accessToken!, userId);
+                if (reloaded != null)
+                {
+                    cartDto.ShoppingCartDetail = reloaded.ShoppingCartDetail;
+                }
+                ModelState.AddModelError("", "Unexpected error: " + e.Message);
                 return View(cartDto);
             }
         }

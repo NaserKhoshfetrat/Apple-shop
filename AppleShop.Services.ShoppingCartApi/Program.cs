@@ -1,5 +1,7 @@
 using AppleShop.Services.ShoppingCartApi;
 using AppleShop.Services.ShoppingCartApi.DbContexts;
+using AppleShop.Services.ShoppingCartApi.Integrations.Messaging.Publisher;
+using AppleShop.Services.ShoppingCartApi.Integrations.Messaging.Queue;
 using AppleShop.Services.ShoppingCartApi.Repository;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +14,10 @@ using System.Reflection;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var _ProjectName = builder.Configuration.GetValue<string>("ProjectName", defaultValue: "AppleShop.Services.ShoppingCartApi");
+Console.Title = _ProjectName;
+
 builder.Logging.AddConsole();
 builder.Logging.AddDebug();
 
@@ -25,6 +31,8 @@ if (string.IsNullOrEmpty(defaultConnectionString))
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString: defaultConnectionString));
 
 builder.Services.AddScoped<IShoppingCartRepository, ShoppingCartRepository>();
+builder.Services.AddScoped<ICouponRepository, CouponRepository>();
+builder.Services.AddHttpClient<ICouponRepository, CouponRepository>(c => c.BaseAddress = new Uri(builder.Configuration["ServiceConfiguration:CouponApi:BaseUrl"]!));
 
 //IMapper mapper = MappingConfig.RegisterMaps().CreateMapper();
 builder.Services.AddControllers();
@@ -131,6 +139,9 @@ builder.Services.AddSwaggerGen(options =>
 });
 #endregion Swagger/OpenAPI
 
+builder.Services.AddSingleton<IRabbitMqPublisher, RabbitMqPublisher>();
+builder.Services.AddSingleton<IRabbitMQQueuePush, RabbitMQQueuePush>();
+
 #endregion Add services to the container.
 
 var app = builder.Build();
@@ -191,21 +202,27 @@ if (!app.Environment.IsProduction())
 }
 
 app.UseHttpsRedirection();
-app.Use(async (ctx, next) =>
-{
-    Console.WriteLine($"[REQ] {ctx.Request.Method} {ctx.Request.Path}");
-    await next();
-    Console.WriteLine($"[RES] {ctx.Response.StatusCode}");
-});
-app.Use(async (context, next) =>
-{
-    var authHeader = context.Request.Headers["Authorization"].ToString();
-    Console.WriteLine($"Authorization header: {authHeader ?? "null"}");
-    await next();
-});
+
+debugHelper(app);
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 
 app.Run();
+
+static void debugHelper(IApplicationBuilder app)
+{
+    app.Use(async (ctx, next) =>
+    {
+        Console.WriteLine($"[REQ] {ctx.Request.Method} {ctx.Request.Path}");
+        await next();
+        Console.WriteLine($"[RES] {ctx.Response.StatusCode}");
+    });
+    app.Use(async (context, next) =>
+    {
+        var authHeader = context.Request.Headers["Authorization"].ToString();
+        Console.WriteLine($"Authorization header: {authHeader ?? "null"}");
+        await next();
+    });
+}

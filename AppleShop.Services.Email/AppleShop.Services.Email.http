@@ -1,0 +1,6 @@
+@AppleShop.Services.Email_HostAddress = http://localhost:5236
+
+GET {{AppleShop.Services.Email_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

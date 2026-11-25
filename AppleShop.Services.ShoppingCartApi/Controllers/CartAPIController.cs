@@ -1,5 +1,6 @@
-﻿using AppleShop.Services.ShoppingCartApi.Models.Dtos;
-using AppleShop.Services.ShoppingCartApi.Models.Message;
+﻿using AppleShop.Services.ShoppingCartApi.Integrations.Messaging.Publisher;
+using AppleShop.Services.ShoppingCartApi.Integrations.Messaging.Queue;
+using AppleShop.Services.ShoppingCartApi.Models.Dtos;
 using AppleShop.Services.ShoppingCartApi.Repository;
 using Azure;
 using Microsoft.AspNetCore.Http;
@@ -13,20 +14,22 @@ namespace AppleShop.Services.ShoppingCartApi.Controllers
     public class CartAPIController : Controller
     {
         private readonly IShoppingCartRepository _cartRepository;
-        //protected ResponseDto _response;
+        private readonly IRabbitMqPublisher _publisher;
+        private readonly IRabbitMQQueuePush _rabbitMQQueuePush;
+        private readonly ICouponRepository _couponRepository;
+        private readonly string _queueName;
 
-        //private readonly ICouponRepository _couponRepository;
-        //private readonly IMessageBus _messageBus;
-        //private readonly IRabbitMQCartMessageSender _rabbitMQCartMessageSender;
-
-        public CartAPIController(IShoppingCartRepository cartRepository//, IMessageBus messageBus, ICouponRepository couponRepository, IRabbitMQCartMessageSender rabbitMQCartMessageSender
-            )
+        public CartAPIController(IShoppingCartRepository cartRepository
+            , ICouponRepository couponRepository
+            , IRabbitMqPublisher publisher
+            , IRabbitMQQueuePush rabbitMQQueuePush
+            , IConfiguration config)
         {
+            _queueName = config["RabbitMQ:OrderQueue"]!;
             _cartRepository = cartRepository;
-            //_couponRepository = couponRepository;
-            //_rabbitMQCartMessageSender = rabbitMQCartMessageSender;
-            //_messageBus = messageBus;
-            //this._response = new ResponseDto();
+            _publisher = publisher;
+            _couponRepository = couponRepository;
+            _rabbitMQQueuePush = rabbitMQQueuePush;
         }
 
         [HttpGet("GetCart/{userId}")]
@@ -170,26 +173,28 @@ namespace AppleShop.Services.ShoppingCartApi.Controllers
                     return response;
                 }
 
-                //if (!string.IsNullOrEmpty(checkoutHeader.CouponCode))
-                //{
-                    //ShoppingCartDto coupon = await _cartRepository.GetCoupon(checkoutHeader.CouponCode);
-                //    if (checkoutHeader.DiscountTotal != coupon.DiscountAmount)
-                //    {
-                //        response.Result = false;
-                //        response.IsSuccessful = false;
-                //        response.Error = new List<string>() { "DisplayMessage", "Coupon Price has changed, please confirm" };
-                //        return response;
-                //    }
-                //}
+                //todo: Verify (from product microservice), the product details are still valid.
+
+                if (!string.IsNullOrEmpty(checkoutHeader.CouponCode))
+                {
+                    //Verify the Coupon details are still valid.
+                    CouponDto coupon = await _couponRepository.GetCoupon(checkoutHeader.CouponCode);
+                    if (checkoutHeader.DiscountTotal != coupon.DiscountAmount)
+                    {
+                        response.Result = false;
+                        response.IsSuccessful = false;
+                        response.Error = new List<string>() { "DisplayMessage", "Coupon Price has changed, please confirm" };
+                        return response;
+                    }
+                }
 
                 checkoutHeader.ShoppingCartDetails = cartDto?.ShoppingCartDetail ?? Enumerable.Empty<ShoppingCartDetailDto>();
-                
-                ////logic to add message to process order.
-                //await _messageBus.PublishMessage(checkoutHeader, "checkoutqueue");
 
-                //////rabbitMQ
-                ////_rabbitMQCartMessageSender.SendMessage(checkoutHeader, "checkoutqueue");
-                //await _cartRepository.ClearCart(checkoutHeader.UserId);
+                //logic to add message to process order.
+                //await _publisher.PublishAsync(checkoutHeader);
+                await _rabbitMQQueuePush.SendMessageAsync(checkoutHeader, _queueName);
+
+                await _cartRepository.ClearCart(checkoutHeader.UserId);
             }
             catch (Exception ex)
             {

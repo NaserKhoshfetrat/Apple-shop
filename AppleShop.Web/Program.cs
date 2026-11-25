@@ -1,4 +1,5 @@
 using AppleShop.Web;
+using AppleShop.Web.Commons;
 using AppleShop.Web.Models;
 using AppleShop.Web.Services.Integration.Coupon;
 using AppleShop.Web.Services.Integration.Product;
@@ -7,7 +8,8 @@ using Microsoft.AspNetCore.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
-_ProjectName = builder.Configuration.GetValue<string>("ProjectName", defaultValue: "AppleShop.Web");
+ProjectConstants._ProjectName = builder.Configuration.GetValue<string>("ProjectName", defaultValue: "AppleShop.Web");
+Console.Title = _ProjectName;
 
 //Get the section
 var configSection = builder.Configuration.GetSection("ServiceConfiguration");

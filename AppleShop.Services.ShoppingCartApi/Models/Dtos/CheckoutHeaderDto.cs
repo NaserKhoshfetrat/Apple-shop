@@ -1,9 +1,11 @@
-﻿using AppleShop.Services.ShoppingCartApi.Models.Dtos;
+﻿using AppleShop.Services.ShoppingCartApi.Models.Messages;
 
-namespace AppleShop.Services.ShoppingCartApi.Models.Message
+namespace AppleShop.Services.ShoppingCartApi.Models.Dtos
 {
-    public class CheckoutHeaderDto
+    public class CheckoutHeaderDto : BaseMessage
     {
+        public override string MessageType => nameof(CheckoutHeaderDto);
+
         public long Id { get; set; }
         public string UserId { get; set; }
         public string? CouponCode { get; set; }

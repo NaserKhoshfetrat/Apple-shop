@@ -18,6 +18,7 @@
 @if (Model != null && Model.ShoppingCartDetail != null && Model.ShoppingCartDetail.Count() > 0)
 {
     <form method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
 
         <input asp-for="ShoppingCartHeader.UserId" hidden />
         <input asp-for="ShoppingCartHeader.Id" hidden />
@@ -35,18 +36,26 @@
                         <div class="col-12">
                             <label class="col-form-label">First Name :</label>
                             <input asp-for="ShoppingCartHeader.FirstName" class="form-control" />
+                            <span asp-validation-for="ShoppingCartHeader.FirstName" class="text-danger"></span>
+
                         </div>
                         <div class="col-12">
                             <label class="col-form-label">Last Name :</label>
                             <input asp-for="ShoppingCartHeader.LastName" class="form-control" />
+                            <span asp-validation-for="ShoppingCartHeader.LastName" class="text-danger"></span>
+
                         </div>
                         <div class="col-12">
                             <label class="col-form-label">Email :</label>
                             <input asp-for="ShoppingCartHeader.Email" class="form-control" />
+                            <span asp-validation-for="ShoppingCartHeader.Email" class="text-danger"></span>
+
                         </div>
                         <div class="col-12">
                             <label class="col-form-label">Phone :</label>
                             <input asp-for="ShoppingCartHeader.Phone" class="form-control" />
+                            <span asp-validation-for="ShoppingCartHeader.Phone" class="text-danger"></span>
+
                         </div>
                         <div class="col-12">
                             <label class="col-form-label">PickUp Time</label>
@@ -54,21 +63,29 @@
                                    id="ShoppingCartHeader_PickupDateTime"
                                    class="form-control form_datetime"
                                    type="text" />
+                            <span asp-validation-for="ShoppingCartHeader.PickupDateTime" class="text-danger"></span>
+
                             @* <input asp-for="ShoppingCartHeader.PickupDateTime" class="form-control form_datetime" type="text"> *@
                         </div>
                         <div class="col-12">
                             <label class="col-form-label">Card Number :</label>
                             <input asp-for="ShoppingCartHeader.CardNumber" class="form-control" />
+                            <span asp-validation-for="ShoppingCartHeader.CardNumber" class="text-danger"></span>
+
                         </div>
 
                         <div class="col-12">
                             <label class="col-form-label">CVV :</label>
                             <input asp-for="ShoppingCartHeader.CVV" class="form-control" />
+                            <span asp-validation-for="ShoppingCartHeader.CVV" class="text-danger"></span>
+
                         </div>
 
                         <div class="col-12 pb-4">
                             <label class="col-form-label">Expiry :</label>
                             <input asp-for="ShoppingCartHeader.ExpiryBankCardMonthYear" placeholder="MMYY" class="form-control form_dateonly" />
+                            <span asp-validation-for="ShoppingCartHeader.ExpiryBankCardMonthYear" class="text-danger"></span>
+
                         </div>
                     </div>
                 </div>
@@ -144,11 +161,10 @@
     <script src="~/lib/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
     @* const expiryBankCardMonthYear = document.getElementById('ShoppingCartHeader_ExpiryBankCardMonthYear'); *@
 
-    ShoppingCartHeader.
     <script type="text/javascript">
         $(function () {
         $('.form_dateonly').datepicker({
-        format: 'yyyy-mm-dd',
+        format: 'yyyy-mm',//'yyyy-mm-dd',
         autoclose: true,
         todayHighlight: true,
         startDate: new Date(),

@@ -12,7 +12,6 @@ namespace AppleShop.Services.CouponApi.Controllers
         public ILogger<CouponApiController> _logger { get; set; }
         private readonly ICouponRepository _couponRepository;
 
-
         public CouponApiController(ILogger<CouponApiController> logger, ICouponRepository couponRepository)
         {
             _logger = logger;

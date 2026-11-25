@@ -21,6 +21,9 @@ namespace AppleShop.Services.Identity
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
+            var _ProjectName = Configuration.GetValue<string>("ProjectName", defaultValue: "AppleShop.Services.Identity");
+            Console.Title = _ProjectName;
+
             string identityBaseUrl = Configuration.GetValue<string>("ServiceConfiguration:ClientApplication:BaseUrl") ?? throw new InvalidOperationException("ClientApplication BaseUrl is not configured.");
 
             string? defaultConnectionString = Configuration.GetConnectionString("AppleShop_IdentityServer_DefaultConnection");
@@ -75,6 +78,9 @@ namespace AppleShop.Services.Identity
 
             app.UseRouting();
             app.UseIdentityServer();
+
+            debugHelper(app);
+
             app.UseAuthorization();
 
             dbInitializer.Initialize();
@@ -88,6 +94,22 @@ namespace AppleShop.Services.Identity
                 endpoints.MapStaticAssets();
                 endpoints.MapRazorPages()
                 .WithStaticAssets();
+            });
+        }
+
+        static void debugHelper(IApplicationBuilder app)
+        {
+            app.Use(async (ctx, next) =>
+            {
+                Console.WriteLine($"[REQ] {ctx.Request.Method} {ctx.Request.Path}");
+                await next();
+                Console.WriteLine($"[RES] {ctx.Response.StatusCode}");
+            });
+            app.Use(async (context, next) =>
+            {
+                var authHeader = context.Request.Headers["Authorization"].ToString();
+                Console.WriteLine($"Authorization header: {authHeader ?? "null"}");
+                await next();
             });
         }
     }

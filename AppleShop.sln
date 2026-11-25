@@ -26,6 +26,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppleShop.Services.CouponApi", "AppleShop.Services.CouponApi\AppleShop.Services.CouponApi.csproj", "{92355AB4-E627-4E56-AA58-44D3FC93DA48}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppleShop.Library.Integrations.Messaging", "AppleShop.Library.Integrations.Messaging\AppleShop.Library.Integrations.Messaging.csproj", "{7192CECF-8CD1-4B90-9960-1E3EC14036D2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppleShop.Services.OrderApi", "AppleShop.Services.OrderApi\AppleShop.Services.OrderApi.csproj", "{F5D66475-25A2-45F5-B98C-447BF78490E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppleShop.Services.Email", "AppleShop.Services.Email\AppleShop.Services.Email.csproj", "{DDB9BC9F-226D-4D75-8DF9-2F5C1C3AF41C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -56,6 +62,18 @@ Global
 		{92355AB4-E627-4E56-AA58-44D3FC93DA48}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{92355AB4-E627-4E56-AA58-44D3FC93DA48}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{92355AB4-E627-4E56-AA58-44D3FC93DA48}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7192CECF-8CD1-4B90-9960-1E3EC14036D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7192CECF-8CD1-4B90-9960-1E3EC14036D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7192CECF-8CD1-4B90-9960-1E3EC14036D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7192CECF-8CD1-4B90-9960-1E3EC14036D2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5D66475-25A2-45F5-B98C-447BF78490E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5D66475-25A2-45F5-B98C-447BF78490E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5D66475-25A2-45F5-B98C-447BF78490E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5D66475-25A2-45F5-B98C-447BF78490E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DDB9BC9F-226D-4D75-8DF9-2F5C1C3AF41C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DDB9BC9F-226D-4D75-8DF9-2F5C1C3AF41C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DDB9BC9F-226D-4D75-8DF9-2F5C1C3AF41C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DDB9BC9F-226D-4D75-8DF9-2F5C1C3AF41C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -67,6 +85,9 @@ Global
 		{E9C59714-15C7-4ACD-AF9B-47616D1928FE} = {0AA6BD18-5E92-4D6E-AF47-69657D384984}
 		{8E87029E-487D-43B4-B5E7-9930DDD78A7A} = {984978D6-2962-4254-BF49-73712C815272}
 		{92355AB4-E627-4E56-AA58-44D3FC93DA48} = {0AA6BD18-5E92-4D6E-AF47-69657D384984}
+		{7192CECF-8CD1-4B90-9960-1E3EC14036D2} = {984978D6-2962-4254-BF49-73712C815272}
+		{F5D66475-25A2-45F5-B98C-447BF78490E8} = {0AA6BD18-5E92-4D6E-AF47-69657D384984}
+		{DDB9BC9F-226D-4D75-8DF9-2F5C1C3AF41C} = {0AA6BD18-5E92-4D6E-AF47-69657D384984}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5CF3CD43-165E-4FBA-AFFE-0730C3D663D4}
