@@ -1,0 +1,6 @@
+@AppleShop.GatewaySolution_HostAddress = http://localhost:5119
+
+GET {{AppleShop.GatewaySolution_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

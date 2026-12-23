@@ -88,7 +88,7 @@ namespace AppleShop.Services.ShoppingCartApi.Controllers
 
             return response;
         }
-
+        
         [HttpPost("RemoveCart/{shoppingCartDetailId}")]
         public async Task<BaseResponseDto<bool>> RemoveCart(int shoppingCartDetailId)
         {
