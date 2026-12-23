@@ -36,6 +36,6 @@ namespace AppleShop.Web.Models.ProductService.Dtos.IntegratedServices.ShoppingCa
         [Required
             //, RegularExpression(@"^\d{4}$", ErrorMessage = "Use MMYY")
             ]
-        public string ExpiryBankCardMonthYear { get; set; }
+        public string ExpiryMonthYear { get; set; }
     }
 }

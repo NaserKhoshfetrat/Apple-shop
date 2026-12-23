@@ -83,8 +83,8 @@
 
                         <div class="col-12 pb-4">
                             <label class="col-form-label">Expiry :</label>
-                            <input asp-for="ShoppingCartHeader.ExpiryBankCardMonthYear" placeholder="MMYY" class="form-control form_dateonly" />
-                            <span asp-validation-for="ShoppingCartHeader.ExpiryBankCardMonthYear" class="text-danger"></span>
+                            <input asp-for="ShoppingCartHeader.ExpiryMonthYear" placeholder="MMYY" class="form-control form_dateonly" />
+                            <span asp-validation-for="ShoppingCartHeader.ExpiryMonthYear" class="text-danger"></span>
 
                         </div>
                     </div>
@@ -159,7 +159,7 @@
 @section Scripts {
      @* date only *@
     <script src="~/lib/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
-    @* const expiryBankCardMonthYear = document.getElementById('ShoppingCartHeader_ExpiryBankCardMonthYear'); *@
+    @* const expiryMonthYear = document.getElementById('ShoppingCartHeader_ExpiryMonthYear'); *@
 
     <script type="text/javascript">
         $(function () {

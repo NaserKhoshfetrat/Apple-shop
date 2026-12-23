@@ -1,10 +1,10 @@
-﻿using AppleShop.Integrations.Messaging.Abstractions;
-using AppleShop.Integrations.Messaging.Models;
-using AppleShop.Integrations.Messaging.Service.RabbitMQ;
+﻿using AppleShop.Library.Integrations.Messaging.Abstractions;
+using AppleShop.Library.Integrations.Messaging.Models;
+using AppleShop.Library.Integrations.Messaging.Service.RabbitMQ;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-namespace AppleShop.Integrations.Messaging.Utils
+namespace AppleShop.Library.Integrations.Messaging.Utils
 {
     public static class DependencyInjectionUtils
     {
@@ -24,7 +24,7 @@ namespace AppleShop.Integrations.Messaging.Utils
     "Queues": {
       "orders_queue": {
         "QueueName": "orders_queue",
-        "BindingRoutingKey": "order.created.*",
+        "BindingRoutingKey_orderCreated": "order.created.*",
         "PrefetchCount": 10
       },
       "audit_queue": {

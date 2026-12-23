@@ -2,7 +2,7 @@
 {
     public class PaymentRequestMessage : BaseMessage
     {
-        public override string MessageType => nameof(CheckoutHeaderDto);
+        public override string MessageType => nameof(PaymentRequestMessage);
 
         public int OrderId { get; set; }
         public string Name { get; set; }

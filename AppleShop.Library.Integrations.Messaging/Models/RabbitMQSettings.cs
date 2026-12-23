@@ -1,4 +1,4 @@
-﻿namespace AppleShop.Integrations.Messaging.Models
+﻿namespace AppleShop.Library.Integrations.Messaging.Models
 {
     public class RabbitMQQueueSettings
     {

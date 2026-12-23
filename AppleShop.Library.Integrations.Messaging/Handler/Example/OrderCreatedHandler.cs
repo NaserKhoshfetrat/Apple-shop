@@ -1,9 +1,9 @@
-﻿using AppleShop.Integrations.Messaging.Abstractions;
+﻿using AppleShop.Library.Integrations.Messaging.Abstractions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using System.Text.Json.Serialization;
 
-namespace AppleShop.Integrations.Messaging.Handler.Example
+namespace AppleShop.Library.Integrations.Messaging.Handler.Example
 {
     public sealed class OrderCreatedEvent
     {

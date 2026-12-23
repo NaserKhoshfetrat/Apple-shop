@@ -8,9 +8,9 @@ namespace AppleShop.Services.ShoppingCartApi.Integrations.Messaging.Publisher
     public class RabbitMqPublisher : IRabbitMqPublisher, IAsyncDisposable
     {
         private readonly string _ExchangeName;
-        private readonly string _QueueName;
-        private readonly string _BindingRoutingKey;
-        private readonly string _PublishRoutingKey;
+        private readonly string _QueueName_Order;
+        private readonly string _BindingRoutingKey_orderCreated;
+        private readonly string _PublishRoutingKey_Checkout;
         private readonly IConnection _connection;
         private readonly IChannel _channel;
         private readonly ILogger<RabbitMqPublisher> _logger;
@@ -24,9 +24,9 @@ namespace AppleShop.Services.ShoppingCartApi.Integrations.Messaging.Publisher
         {
             _logger = logger;
             _ExchangeName = config["RabbitMQ:ExchangeName"]!;
-            _QueueName = config["RabbitMQ:QueueName"]!;
-            _BindingRoutingKey = config["RabbitMQ:BindingRoutingKey"]!;
-            _PublishRoutingKey = config["RabbitMQ:PublishRoutingKey"]!;
+            _QueueName_Order = config["RabbitMQ:QueueName_Order"]!;
+            _BindingRoutingKey_orderCreated = config["RabbitMQ:BindingRoutingKey_orderCreated"]!;
+            _PublishRoutingKey_Checkout = config["RabbitMQ:PublishRoutingKey_Checkout"]!;
 
             var factory = new ConnectionFactory
             {
@@ -49,8 +49,8 @@ namespace AppleShop.Services.ShoppingCartApi.Integrations.Messaging.Publisher
 
             // Declare exchange/queue (idempotent operation, safe to execute on startup)
             _channel.ExchangeDeclareAsync(_ExchangeName, ExchangeType.Topic, durable: true).GetAwaiter().GetResult();
-            _channel.QueueDeclareAsync(_QueueName, durable: true, exclusive: false, autoDelete: false).GetAwaiter().GetResult();
-            _channel.QueueBindAsync(_QueueName, _ExchangeName, _BindingRoutingKey).GetAwaiter().GetResult();
+            _channel.QueueDeclareAsync(_QueueName_Order, durable: true, exclusive: false, autoDelete: false).GetAwaiter().GetResult();
+            _channel.QueueBindAsync(_QueueName_Order, _ExchangeName, _BindingRoutingKey_orderCreated).GetAwaiter().GetResult();
         }
 
         public Task PublishAsync(string message, CancellationToken ct = default) =>
@@ -97,7 +97,7 @@ namespace AppleShop.Services.ShoppingCartApi.Integrations.Messaging.Publisher
             {
                 await _channel.BasicPublishAsync(
                     exchange: _ExchangeName,
-                    routingKey: _PublishRoutingKey,
+                    routingKey: _PublishRoutingKey_Checkout,
                     mandatory: true,
                     basicProperties: props,
                     body: body,

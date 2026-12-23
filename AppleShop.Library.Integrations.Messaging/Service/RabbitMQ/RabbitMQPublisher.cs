@@ -1,11 +1,11 @@
-﻿using AppleShop.Integrations.Messaging.Models;
+﻿using AppleShop.Library.Integrations.Messaging.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using System.Text;
 using System.Text.Json;
 
-namespace AppleShop.Integrations.Messaging.Service.RabbitMQ
+namespace AppleShop.Library.Integrations.Messaging.Service.RabbitMQ
 {
     public class RabbitMQPublisher : IRabbitMQPublisher
     {

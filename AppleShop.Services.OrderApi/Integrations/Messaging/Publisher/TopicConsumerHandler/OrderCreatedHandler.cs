@@ -5,23 +5,25 @@ using AppleShop.Services.OrderApi.Models.Messages;
 using AppleShop.Services.OrderApi.Repository;
 using System.Text.Json;
 
-namespace AppleShop.Services.OrderApi.Integrations.Messaging.Consumer
+namespace AppleShop.Services.OrderApi.Integrations.Messaging.Publisher.TopicConsumerHandler
 {
     public class OrderCreatedHandler : IOrderCreatedHandler
     {
         //private readonly AppDbContext _db;
         private static readonly JsonSerializerOptions _json = new() { PropertyNameCaseInsensitive = true };
-        private readonly IRabbitMQQueuePush _rabbitMQQueue;
+        //private readonly IRabbitMQQueuePush _rabbitMQQueue;
         private readonly IRabbitMQPublisher _rabbitMQPublisher;
         private readonly IOrderRepository _orderRepository;
-        private readonly string _queueName;
+        //private readonly string _queueName;
 
-        public OrderCreatedHandler(IOrderRepository orderRepository, IRabbitMQQueuePush rabbitMQQueue, IConfiguration config, IRabbitMQPublisher rabbitMQPublisher)
+        public OrderCreatedHandler(IOrderRepository orderRepository
+            //, IRabbitMQQueuePush rabbitMQQueue
+            , IConfiguration config, IRabbitMQPublisher rabbitMQPublisher)
         {
-            _queueName = config["RabbitMQ:OrderQueue"]!;
+            //_queueName = config["RabbitMQ:OrderQueue"]!;
 
             _orderRepository = orderRepository;
-            _rabbitMQQueue = rabbitMQQueue;
+            //_rabbitMQQueue = rabbitMQQueue;
             _rabbitMQPublisher = rabbitMQPublisher;
         }
 
@@ -43,7 +45,7 @@ namespace AppleShop.Services.OrderApi.Integrations.Messaging.Consumer
                 CVV = msg.CVV,
                 DiscountTotal = msg.DiscountTotal,
                 Email = msg.Email,
-                ExpiryMonthYear = msg.ExpiryBankCardMonthYear,
+                ExpiryMonthYear = msg.ExpiryMonthYear,
                 OrderTotal = msg.OrderTotal,
                 Phone = msg.Phone,
                 PickupDateTime = msg.PickupDateTime,

@@ -1,10 +1,11 @@
 
 using AppleShop.Services.OrderApi;
 using AppleShop.Services.OrderApi.DbContexts;
-using AppleShop.Services.OrderApi.Integrations.Messaging.Consumer;
 using AppleShop.Services.OrderApi.Integrations.Messaging.Publisher;
+using AppleShop.Services.OrderApi.Integrations.Messaging.Publisher.Subscriber;
+using AppleShop.Services.OrderApi.Integrations.Messaging.Publisher.TopicConsumerHandler;
 using AppleShop.Services.OrderApi.Integrations.Messaging.Queue;
-using AppleShop.Services.OrderApi.Integrations.Messaging.QueueConsumer;
+using AppleShop.Services.OrderApi.Integrations.Messaging.Queue.QueueConsumerHandler;
 using AppleShop.Services.OrderApi.Repository;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -147,10 +148,10 @@ builder.Services.AddSwaggerGen(options =>
 #region rabbitMQ messaging
 //Consumer 
 builder.Services.AddScoped<IOrderCreatedHandler, OrderCreatedHandler>();
-builder.Services.AddHostedService<RabbitMqConsumerService>();
+builder.Services.AddHostedService<RabbitMqConsumerService_OrderCreated>();
 builder.Services.AddHostedService<RabbitMQQueuePopService>();
 //Publisher 
-builder.Services.AddSingleton<IRabbitMQPublisher, RabbitMQPublisher>();
+builder.Services.AddSingleton<IRabbitMQPublisher, RabbitMQPublisher_OrderCreated>();
 
 builder.Services.AddScoped<IOrderQueuedHandler, OrderQueuedHandler>();
 builder.Services.AddSingleton<IRabbitMQQueuePush, RabbitMQQueuePush>();

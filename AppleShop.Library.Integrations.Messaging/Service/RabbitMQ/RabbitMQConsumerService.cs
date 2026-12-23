@@ -1,5 +1,5 @@
-﻿using AppleShop.Integrations.Messaging.Abstractions;
-using AppleShop.Integrations.Messaging.Models;
+﻿using AppleShop.Library.Integrations.Messaging.Abstractions;
+using AppleShop.Library.Integrations.Messaging.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -11,7 +11,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Json;
 
-namespace AppleShop.Integrations.Messaging.Service.RabbitMQ
+namespace AppleShop.Library.Integrations.Messaging.Service.RabbitMQ
 {
     public class RabbitMQConsumerService : BackgroundService
     {

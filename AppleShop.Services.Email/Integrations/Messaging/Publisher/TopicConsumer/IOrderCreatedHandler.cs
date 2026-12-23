@@ -1,4 +1,4 @@
-﻿namespace AppleShop.Services.OrderApi.Integrations.Messaging.Consumer
+﻿namespace AppleShop.Services.Email.Integrations.Messaging.Publisher.TopicConsumer
 {
     public interface IOrderCreatedHandler { Task HandleAsync(string raw, CancellationToken ct); }
 }

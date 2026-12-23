@@ -1,4 +1,4 @@
-﻿using AppleShop.Services.OrderApi.Integrations.Messaging.QueueConsumer;
+﻿using AppleShop.Services.OrderApi.Integrations.Messaging.Queue.QueueConsumerHandler;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using RabbitMQ.Client.Exceptions;

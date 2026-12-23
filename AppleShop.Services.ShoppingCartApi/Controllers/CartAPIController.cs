@@ -194,7 +194,7 @@ namespace AppleShop.Services.ShoppingCartApi.Controllers
                 //await _publisher.PublishAsync(checkoutHeader);
                 await _rabbitMQQueuePush.SendMessageAsync(checkoutHeader, _queueName);
 
-                await _cartRepository.ClearCart(checkoutHeader.UserId);
+               await _cartRepository.ClearCart(checkoutHeader.UserId);
             }
             catch (Exception ex)
             {

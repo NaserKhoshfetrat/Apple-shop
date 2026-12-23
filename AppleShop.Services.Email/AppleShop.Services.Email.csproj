@@ -4,10 +4,29 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>ab9fd918-a2ea-4017-bc58-abff288dc3bb</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+	  <!--<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />-->
+	  <PackageReference Include="RabbitMQ.Client" Version="7.2.2" />
+	  <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
+
+	  <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+
+	  <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\DTOs\" />
   </ItemGroup>
 
 </Project>

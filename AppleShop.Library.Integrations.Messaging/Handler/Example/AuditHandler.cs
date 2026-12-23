@@ -1,7 +1,7 @@
-﻿using AppleShop.Integrations.Messaging.Abstractions;
+﻿using AppleShop.Library.Integrations.Messaging.Abstractions;
 using Microsoft.Extensions.Logging;
 
-namespace AppleShop.Integrations.Messaging.Handler.Example
+namespace AppleShop.Library.Integrations.Messaging.Handler.Example
 {
     public class AuditHandler : IMessageHandler<string>
     {

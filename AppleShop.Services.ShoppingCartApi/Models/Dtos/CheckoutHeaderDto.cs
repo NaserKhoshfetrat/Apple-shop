@@ -19,7 +19,7 @@ namespace AppleShop.Services.ShoppingCartApi.Models.Dtos
         public string Email { get; set; }
         public string CardNumber { get; set; }
         public string CVV { get; set; }
-        public string ExpiryBankCardMonthYear { get; set; }
+        public string ExpiryMonthYear { get; set; }
 
         public long ShoppingCartTotaltems { get; set; }
         

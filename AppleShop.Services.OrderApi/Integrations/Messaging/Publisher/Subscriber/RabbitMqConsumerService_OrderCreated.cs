@@ -1,28 +1,28 @@
-﻿using AppleShop.Services.OrderApi.Integrations.Messaging.Consumer;
+﻿using AppleShop.Services.OrderApi.Integrations.Messaging.Publisher.TopicConsumerHandler;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using RabbitMQ.Client.Exceptions;
 using System.Text;
 
-namespace AppleShop.Services.OrderApi.Integrations.Messaging.Publisher
+namespace AppleShop.Services.OrderApi.Integrations.Messaging.Publisher.Subscriber
 {
-    public class RabbitMqConsumerService : BackgroundService
+    public class RabbitMqConsumerService_OrderCreated : BackgroundService
     {
         private readonly IServiceScopeFactory _scopeFactory;
-        private readonly ILogger<RabbitMqConsumerService> _logger;
+        private readonly ILogger<RabbitMqConsumerService_OrderCreated> _logger;
         private readonly IConfiguration _config;
         private readonly string _ExchangeName;
-        private readonly string _QueueName;
-        private readonly string _BindingRoutingKey;
+        private readonly string _QueueName_Order;
+        private readonly string _BindingRoutingKey_orderCreated;
 
-        public RabbitMqConsumerService(
+        public RabbitMqConsumerService_OrderCreated(
             IServiceScopeFactory scopeFactory,
-            ILogger<RabbitMqConsumerService> logger,
+            ILogger<RabbitMqConsumerService_OrderCreated> logger,
             IConfiguration config)
         {
             _ExchangeName = config["RabbitMQ:ExchangeName"]!;
-            _QueueName = config["RabbitMQ:QueueName"]!;
-            _BindingRoutingKey = config["RabbitMQ:BindingRoutingKey"]!;
+            _QueueName_Order = config["RabbitMQ:QueueName_Order"]!;
+            _BindingRoutingKey_orderCreated = config["RabbitMQ:BindingRoutingKey_orderCreated"]!;
 
             _scopeFactory = scopeFactory;
             _logger = logger;
@@ -45,8 +45,8 @@ namespace AppleShop.Services.OrderApi.Integrations.Messaging.Publisher
 
             // idempotent
             await channel.ExchangeDeclareAsync(_ExchangeName, ExchangeType.Topic, durable: true, cancellationToken: stoppingToken);
-            await channel.QueueDeclareAsync(_QueueName, durable: true, exclusive: false, autoDelete: false, cancellationToken: stoppingToken);
-            await channel.QueueBindAsync(_QueueName, _ExchangeName, _BindingRoutingKey, cancellationToken: stoppingToken);
+            await channel.QueueDeclareAsync(_QueueName_Order, durable: true, exclusive: false, autoDelete: false, cancellationToken: stoppingToken);
+            await channel.QueueBindAsync(_QueueName_Order, _ExchangeName, _BindingRoutingKey_orderCreated, cancellationToken: stoppingToken);
             await channel.BasicQosAsync(prefetchSize: 0, prefetchCount: 10, global: false, cancellationToken: stoppingToken);
 
             var consumer = new AsyncEventingBasicConsumer(channel);
@@ -86,11 +86,11 @@ namespace AppleShop.Services.OrderApi.Integrations.Messaging.Publisher
                 }
             };
 
-            await channel.BasicConsumeAsync("my_offline_queue", autoAck: false, consumer, stoppingToken);
+            await channel.BasicConsumeAsync(_QueueName_Order, autoAck: false, consumer, stoppingToken);
 
             _logger.LogInformation("Consumer started, waiting for messages...");
             try { await Task.Delay(Timeout.Infinite, stoppingToken); }
             catch (OperationCanceledException) { /* normal shutdown */ }
         }
     }
-    }
+}

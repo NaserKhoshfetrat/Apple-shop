@@ -5,7 +5,7 @@ using AppleShop.Services.OrderApi.Models.Messages;
 using AppleShop.Services.OrderApi.Repository;
 using System.Text.Json;
 
-namespace AppleShop.Services.OrderApi.Integrations.Messaging.QueueConsumer
+namespace AppleShop.Services.OrderApi.Integrations.Messaging.Queue.QueueConsumerHandler
 {
     public class OrderQueuedHandler : IOrderQueuedHandler
     {
@@ -14,13 +14,16 @@ namespace AppleShop.Services.OrderApi.Integrations.Messaging.QueueConsumer
         private readonly IRabbitMQPublisher _rabbitMQPublisher;
         private readonly IRabbitMQQueuePush _rabbitMQQueue;
         private readonly IOrderRepository _orderRepository;
+        private readonly string _orderQueue;
+        private readonly bool _usePubSubInsteadOfQueue = true;
 
-        public OrderQueuedHandler(IOrderRepository orderRepository, IRabbitMQQueuePush rabbitMQQueue, ILogger<OrderQueuedHandler> logger, IRabbitMQPublisher rabbitMQPublisher)
+        public OrderQueuedHandler(IConfiguration configuration, IOrderRepository orderRepository, IRabbitMQQueuePush rabbitMQQueue, ILogger<OrderQueuedHandler> logger, IRabbitMQPublisher rabbitMQPublisher)
         {
             _orderRepository = orderRepository;
             _rabbitMQQueue = rabbitMQQueue;
             _logger = logger;
             _rabbitMQPublisher = rabbitMQPublisher;
+            _orderQueue = configuration["RabbitMQ:QueueName_Order"]!;
         }
 
         public async Task HandleAsync(string raw, CancellationToken ct)
@@ -41,7 +44,7 @@ namespace AppleShop.Services.OrderApi.Integrations.Messaging.QueueConsumer
                     CVV = msg.CVV,
                     DiscountTotal = msg.DiscountTotal,
                     Email = msg.Email,
-                    ExpiryMonthYear = msg.ExpiryBankCardMonthYear,
+                    ExpiryMonthYear = msg.ExpiryMonthYear,
                     OrderTotal = msg.OrderTotal,
                     Phone = msg.Phone,
                     PickupDateTime = msg.PickupDateTime,
@@ -81,7 +84,14 @@ namespace AppleShop.Services.OrderApi.Integrations.Messaging.QueueConsumer
 
                 try
                 {
-                    await _rabbitMQPublisher.PublishAsync(paymentRequestMessage);
+                    if (_usePubSubInsteadOfQueue)
+                    {
+                        await _rabbitMQPublisher.PublishAsync(paymentRequestMessage);
+                    }
+                    else
+                    {
+                        await _rabbitMQQueue.SendMessageAsync(paymentRequestMessage, _orderQueue);
+                    }
                 }
                 catch (Exception e)
                 {
@@ -90,7 +100,8 @@ namespace AppleShop.Services.OrderApi.Integrations.Messaging.QueueConsumer
 
                 await Task.CompletedTask;
             }
-            catch (Exception ex) {
+            catch (Exception ex)
+            {
                 throw ex;
             }
         }

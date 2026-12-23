@@ -1,4 +1,4 @@
-﻿namespace AppleShop.Integrations.Messaging.Abstractions
+﻿namespace AppleShop.Library.Integrations.Messaging.Abstractions
 {
     /// <summary>
     /// Marker interface — allows the consumer to discover all handlers

@@ -1,6 +1,4 @@
-﻿using AppleShop.Integrations.Messaging.Models;
-
-namespace AppleShop.Integrations.Messaging.Service.RabbitMQ
+﻿namespace AppleShop.Library.Integrations.Messaging.Service.RabbitMQ
 {
     public interface IRabbitMQPublisher
     {
